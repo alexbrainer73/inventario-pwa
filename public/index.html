@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Conferência de Inventário</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1 id="titulo">Inventário</h1>
+      <p id="subtitulo" class="muted">Nenhuma lista carregada</p>
+    </div>
+    <span id="status-rede" class="pill">online</span>
+  </header>
+
+  <main>
+    <!-- CONTAR -->
+    <section id="tela-contar" class="tela ativa">
+      <div id="scanner" class="scanner" hidden>
+        <video id="video" playsinline muted></video>
+        <div class="mira"></div>
+        <button id="btn-fechar-scanner" class="btn-flutuante" aria-label="Fechar câmera">✕</button>
+        <button id="btn-lanterna" class="btn-flutuante esq" aria-label="Lanterna" hidden>🔦</button>
+      </div>
+
+      <button id="btn-scan" class="btn btn-primario btn-grande">📷 Ler código de barras</button>
+
+      <form id="form-manual" class="linha">
+        <input id="input-codigo" inputmode="numeric" autocomplete="off" placeholder="Código ou leitor USB/BT" aria-label="Código">
+        <input id="input-qtd" type="number" inputmode="decimal" min="0" step="any" value="1" class="qtd" aria-label="Quantidade por leitura">
+        <button class="btn">OK</button>
+      </form>
+
+      <article id="ultimo" class="card ultimo" hidden>
+        <div class="ultimo-topo">
+          <span id="ultimo-badge" class="badge"></span>
+          <small id="ultimo-codigo" class="muted"></small>
+        </div>
+        <h2 id="ultimo-desc"></h2>
+        <div class="contador">
+          <button class="btn btn-redondo" data-ajuste="-1" aria-label="Diminuir">−</button>
+          <div>
+            <strong id="ultimo-contado">0</strong>
+            <span class="muted">de <span id="ultimo-esperado">0</span></span>
+          </div>
+          <button class="btn btn-redondo" data-ajuste="1" aria-label="Aumentar">+</button>
+        </div>
+        <button id="btn-definir" class="btn btn-link">Definir quantidade exata…</button>
+      </article>
+
+      <div class="card progresso-card">
+        <div class="progresso-txt"><span>Progresso</span><strong id="progresso-pct">0%</strong></div>
+        <div class="barra"><div id="progresso-barra"></div></div>
+        <p id="progresso-detalhe" class="muted"></p>
+      </div>
+
+      <h3 class="sec-titulo">Últimas leituras</h3>
+      <ul id="lista-log" class="lista"></ul>
+    </section>
+
+    <!-- ITENS -->
+    <section id="tela-itens" class="tela">
+      <input id="busca" type="search" placeholder="Buscar por código ou descrição" aria-label="Buscar">
+      <div class="chips" id="filtros">
+        <button class="chip ativo" data-filtro="todos">Todos</button>
+        <button class="chip" data-filtro="pendente">Pendentes</button>
+        <button class="chip" data-filtro="ok">OK</button>
+        <button class="chip" data-filtro="falta">Falta</button>
+        <button class="chip" data-filtro="sobra">Sobra</button>
+      </div>
+      <ul id="lista-itens" class="lista"></ul>
+    </section>
+
+    <!-- RESUMO -->
+    <section id="tela-resumo" class="tela">
+      <div class="grid-kpi" id="kpis"></div>
+      <div class="card">
+        <h3>Exportar resultado</h3>
+        <p class="muted">CSV com código, descrição, esperado, contado e diferença.</p>
+        <div class="linha">
+          <button id="btn-exportar" class="btn btn-primario">⬇ Baixar CSV</button>
+          <button id="btn-compartilhar" class="btn" hidden>Compartilhar</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Divergências</h3>
+        <ul id="lista-div" class="lista"></ul>
+      </div>
+    </section>
+
+    <!-- CONFIG -->
+    <section id="tela-config" class="tela">
+      <div class="card">
+        <h3>Nova conferência</h3>
+        <label>Nome do inventário
+          <input id="input-nome" placeholder="Ex.: Loja Centro – Dez/2026">
+        </label>
+        <label>Lista de itens (CSV)
+          <input id="input-csv" type="file" accept=".csv,text/csv,text/plain">
+        </label>
+        <p class="muted">Colunas: <code>codigo;descricao;esperado</code> (separador ; ou ,). Cabeçalho opcional.
+          <a href="exemplo.csv" download>Baixar exemplo</a></p>
+        <button id="btn-exemplo" class="btn">Carregar dados de exemplo</button>
+      </div>
+      <div class="card">
+        <h3>Leitura</h3>
+        <label class="check"><input type="checkbox" id="opt-som" checked> Bipe ao ler</label>
+        <label class="check"><input type="checkbox" id="opt-vibrar" checked> Vibrar ao ler</label>
+        <label class="check"><input type="checkbox" id="opt-continuo" checked> Leitura contínua (não fecha a câmera)</label>
+      </div>
+      <div class="card perigo">
+        <h3>Zerar</h3>
+        <button id="btn-zerar-contagem" class="btn">Zerar contagens (mantém a lista)</button>
+        <button id="btn-apagar" class="btn btn-perigo">Apagar tudo</button>
+      </div>
+      <p class="muted center" id="versao"></p>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button data-tela="contar" class="ativo"><span>📷</span>Contar</button>
+    <button data-tela="itens"><span>📋</span>Itens</button>
+    <button data-tela="resumo"><span>📊</span>Resumo</button>
+    <button data-tela="config"><span>⚙️</span>Ajustes</button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

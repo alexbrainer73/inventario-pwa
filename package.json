@@ -1,0 +1,14 @@
+{
+  "name": "inventario-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PWA para conferência de inventário com leitura de código de barras",
+  "scripts": {
+    "dev": "node server.js",
+    "vendor": "cp node_modules/@zxing/library/umd/index.min.js public/vendor/zxing.min.js"
+  },
+  "devDependencies": {
+    "@zxing/library": "0.21.3",
+    "bwip-js": "^4.11.4"
+  }
+}
