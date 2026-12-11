@@ -2,6 +2,8 @@
 
 App mobile instalável para conferir estoque contra uma lista esperada. Funciona offline.
 
+![Telas do app](docs/telas.png)
+
 ## Recursos
 - Leitura de código de barras pela câmera (EAN-13/8, UPC, Code128/39, ITF, QR, DataMatrix).
   Usa a API nativa `BarcodeDetector` (Android/Chrome) e cai para ZXing (iPhone/Safari, Firefox).
