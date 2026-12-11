@@ -1,6 +1,6 @@
 // Service worker: cacheia o "app shell" para funcionar 100% offline.
 // Ao alterar qualquer arquivo, incremente VERSAO para forçar atualização.
-const VERSAO = 'inventario-v1';
+const VERSAO = 'inventario-v2';
 const ARQUIVOS = [
   './',
   './index.html',
