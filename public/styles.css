@@ -146,8 +146,59 @@ label.check input { width: 22px; height: 22px; accent-color: var(--prim); }
 
 .toast { box-shadow: 0 6px 20px rgba(15, 23, 42, .18);
   position: fixed; left: 50%; bottom: calc(84px + var(--safe-b)); transform: translateX(-50%) translateY(20px);
-  background: var(--txt); color: var(--bg); padding: 10px 18px; border-radius: 99px; font-weight: 600;
+  background: var(--txt); color: var(--bg); padding: 10px 18px; border-radius: 14px; font-weight: 600; width: max-content; line-height: 1.35;
   opacity: 0; pointer-events: none; transition: .2s; max-width: 90vw; text-align: center; z-index: 20;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .toast.erro { background: var(--erro); color: #fff; }
+
+/* ---------- v2: contexto, recontagem, diálogo do item ---------- */
+.dica { font-size: .85rem; margin: 0; }
+.linha.quebra { flex-wrap: wrap; }
+.linha.quebra .btn { flex: 1 1 140px; }
+.pill.neutro { background: var(--pend-bg); color: var(--pend-fg); }
+.pill.aviso { background: var(--falta-bg); color: var(--falta-fg); }
+.banner { background: var(--falta-bg); color: var(--falta-fg); border: 1px solid #fcd34d; border-radius: 12px; padding: 12px 14px; font-size: .9rem; }
+
+.contexto { gap: 8px; }
+.ctx-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ctx-topo h3 { margin: 0; }
+.chip.alerta { border-color: var(--erro); color: var(--erro); font-weight: 600; }
+details summary { cursor: pointer; color: var(--muted); font-size: .9rem; padding: 6px 0; min-height: 32px; }
+details[open] summary { margin-bottom: 6px; }
+details .linha input[type=date] { flex: 0 0 150px; }
+details .linha .btn { flex: 0 0 48px; padding: 0; }
+
+.btn-arquivo { display: inline-flex; align-items: center; justify-content: center; flex-direction: row; color: var(--txt); font-size: 1rem; }
+.btn-primario.btn-arquivo, .btn.btn-primario { color: var(--prim-txt); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.passos { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+
+.dif.neg { color: var(--falta); }
+.dif.pos { color: var(--sobra); }
+.badge.recontar { background: var(--falta-bg); color: var(--falta-fg); outline: 1px dashed var(--falta); }
+.badge.contado { background: var(--ok-bg); color: var(--ok-fg); }
+.badge.naocontado { background: var(--pend-bg); color: var(--pend-fg); }
+.ultimo.recontar { border-color: var(--falta); }
+.ultimo.contado { border-color: var(--prim); }
+.kpi.ok b { color: var(--prim); }
+.kpi.falta b, .kpi.recontar b { color: var(--falta); }
+.kpi.sobra b { color: var(--sobra); }
+
+.sheet {
+  border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 640px; max-height: 92vh;
+  border-radius: 20px 20px 0 0; background: var(--bg); color: var(--txt);
+}
+.sheet::backdrop { background: rgba(15, 23, 42, .45); }
+#dlg-conteudo { padding: 16px 16px calc(20px + var(--safe-b)); display: flex; flex-direction: column; gap: 12px; }
+#dlg-conteudo h2 { font-size: 1.2rem; }
+#dlg-conteudo .grid-kpi .kpi b { font-size: 1.3rem; }
+.dlg-topo { display: flex; justify-content: space-between; align-items: center; }
+.btn-fechar { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--borda); background: var(--card); color: var(--txt); font-size: 1rem; }
+.btn-mini { margin-left: 8px; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--borda); background: var(--card); color: var(--muted); vertical-align: middle; }
+.card.interno { padding: 12px; box-shadow: none; }
+.aviso-novo { margin: 0; background: var(--sobra-bg); color: var(--sobra-fg); border-radius: 10px; padding: 10px 12px; font-size: .9rem; }
+.foto-area { display: flex; gap: 12px; align-items: center; }
+.foto-area img, .foto-vazia { width: 110px; height: 110px; border-radius: 12px; object-fit: cover; border: 1px solid var(--borda); flex: none; }
+.foto-vazia { display: grid; place-items: center; color: var(--muted); font-size: .85rem; background: var(--sutil); }
+.foto-botoes { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
